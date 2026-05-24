@@ -1,0 +1,416 @@
+/* ==========================================================================
+   Navbar.css – scoped styles for Navbar.jsx
+   ========================================================================== */
+
+/* ── Shell ─────────────────────────────────────────────────────────────── */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 150;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 0 20px;
+    background: rgba(15, 12, 41, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    flex-shrink: 0;
+}
+
+/* ── Left ───────────────────────────────────────────────────────────────── */
+.navbar__left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    flex: 1;
+}
+
+/* Icon buttons (hamburger + collapse) */
+.navbar__icon-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    color: #6b7280;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: background 0.18s, color 0.18s, border-color 0.18s;
+    flex-shrink: 0;
+}
+
+.navbar__icon-btn:hover {
+    background: rgba(167, 139, 250, 0.1);
+    border-color: rgba(167, 139, 250, 0.2);
+    color: #c4b5fd;
+}
+
+.navbar__icon-btn:focus-visible {
+    outline: 2px solid rgba(167, 139, 250, 0.6);
+    outline-offset: 1px;
+}
+
+/* Hamburger (3-line icon) – shown on mobile only */
+.navbar__hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px 9px;
+}
+
+@media (max-width: 768px) {
+    .navbar__hamburger {
+        display: flex;
+    }
+}
+
+.hamburger-line {
+    display: block;
+    width: 18px;
+    height: 2px;
+    background: currentColor;
+    border-radius: 1px;
+    transition: background 0.18s;
+}
+
+/* Collapse btn – hidden on mobile */
+.navbar__collapse-btn {
+    display: flex;
+}
+
+@media (max-width: 768px) {
+    .navbar__collapse-btn {
+        display: none;
+    }
+}
+
+/* ── Breadcrumbs ─────────────────────────────────────────────────────────── */
+.navbar__breadcrumbs {
+    min-width: 0;
+    flex: 1;
+}
+
+.breadcrumb-list {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    flex-wrap: nowrap;
+    overflow: hidden;
+}
+
+.breadcrumb-item {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.breadcrumb-link {
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: #6b7280;
+    cursor: pointer;
+    transition: color 0.15s;
+}
+
+.breadcrumb-link:hover {
+    color: #a78bfa;
+}
+
+.breadcrumb-sep {
+    margin: 0 8px;
+    color: #374151;
+    font-size: 0.75rem;
+    user-select: none;
+}
+
+.breadcrumb-current {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: #6b7280;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 200px;
+}
+
+.breadcrumb-current--active {
+    color: #e2e8f0;
+    font-weight: 600;
+}
+
+/* ── Right ──────────────────────────────────────────────────────────────── */
+.navbar__right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-shrink: 0;
+}
+
+/* Clock */
+.navbar__clock {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    line-height: 1.2;
+}
+
+.navbar__clock-time {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #e2e8f0;
+    letter-spacing: 0.02em;
+}
+
+.navbar__clock-date {
+    font-size: 0.66rem;
+    color: #4b5563;
+    font-weight: 500;
+}
+
+@media (max-width: 480px) {
+    .navbar__clock {
+        display: none;
+    }
+}
+
+/* Divider */
+.navbar__divider {
+    width: 1px;
+    height: 28px;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* ── Profile button ─────────────────────────────────────────────────────── */
+.navbar__profile {
+    position: relative;
+}
+
+.navbar__profile-trigger {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 10px 6px 6px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 40px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.18s, border-color 0.18s;
+}
+
+.navbar__profile-trigger:hover {
+    background: rgba(167, 139, 250, 0.1);
+    border-color: rgba(167, 139, 250, 0.22);
+}
+
+.navbar__profile-trigger:focus-visible {
+    outline: 2px solid rgba(167, 139, 250, 0.6);
+    outline-offset: 1px;
+}
+
+.navbar__avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #a78bfa, #7c3aed);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.82rem;
+    color: #fff;
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(124, 58, 237, 0.4);
+    user-select: none;
+}
+
+.navbar__user-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    line-height: 1.2;
+}
+
+@media (max-width: 520px) {
+    .navbar__user-text {
+        display: none;
+    }
+}
+
+.navbar__user-name {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #e2e8f0;
+    max-width: 120px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Role badge in navbar */
+.navbar__role {
+    font-size: 0.6rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    padding: 1px 5px;
+    border-radius: 20px;
+}
+
+.navbar__role--admin {
+    background: rgba(167, 139, 250, 0.18);
+    color: #a78bfa;
+}
+
+.navbar__role--chef {
+    background: rgba(251, 191, 36, 0.15);
+    color: #fbbf24;
+}
+
+.navbar__role--waiter {
+    background: rgba(52, 211, 153, 0.15);
+    color: #34d399;
+}
+
+/* Chevron */
+.navbar__chevron {
+    font-size: 0.7rem;
+    color: #6b7280;
+    transition: transform 0.2s;
+    line-height: 1;
+}
+
+.navbar__chevron--up {
+    transform: rotate(180deg);
+}
+
+/* ── Dropdown ───────────────────────────────────────────────────────────── */
+.navbar__dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    min-width: 220px;
+    background: #1a1535;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+    box-shadow:
+        0 10px 40px rgba(0, 0, 0, 0.6),
+        0 2px 8px rgba(0, 0, 0, 0.4);
+    overflow: hidden;
+    animation: dropdownIn 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 300;
+}
+
+@keyframes dropdownIn {
+    from {
+        opacity: 0;
+        transform: translateY(-6px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Dropdown header */
+.dropdown__header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    background: rgba(167, 139, 250, 0.05);
+}
+
+.dropdown__avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #a78bfa, #7c3aed);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1rem;
+    color: #fff;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(124, 58, 237, 0.4);
+    user-select: none;
+}
+
+.dropdown__user-name {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #e2e8f0;
+    margin: 0;
+}
+
+.dropdown__user-email {
+    font-size: 0.72rem;
+    color: #6b7280;
+    margin: 2px 0 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 140px;
+}
+
+/* Dropdown divider */
+.dropdown__divider {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.07);
+    margin: 0;
+}
+
+/* Dropdown item */
+.dropdown__item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 11px 16px;
+    background: none;
+    border: none;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #94a3b8;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.15s, color 0.15s;
+}
+
+.dropdown__item:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: #e2e8f0;
+}
+
+.dropdown__item:focus-visible {
+    outline: 2px solid rgba(167, 139, 250, 0.6);
+    outline-offset: -2px;
+}
+
+.dropdown__item--danger {
+    color: #f87171;
+}
+
+.dropdown__item--danger:hover {
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+}

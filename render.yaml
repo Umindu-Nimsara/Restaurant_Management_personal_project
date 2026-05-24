@@ -1,0 +1,37 @@
+services:
+  # Backend Service
+  - type: web
+    name: restaurant-backend
+    env: java
+    buildCommand: ./mvnw clean package -DskipTests
+    startCommand: java -jar target/restaurant-management-system-1.0.0.jar
+    plan: free
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRATION
+        value: 86400000
+      - key: MONGODB_URI
+        fromDatabase:
+          name: restaurant-db
+          property: connectionString
+
+  # Frontend Service  
+  - type: web
+    name: restaurant-frontend
+    env: node
+    buildCommand: cd frontend && npm install && npm run build
+    staticPublishPath: frontend/build
+    plan: free
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+
+databases:
+  - name: restaurant-db
+    databaseName: restaurant_db
+    user: restaurant_user
+    plan: free

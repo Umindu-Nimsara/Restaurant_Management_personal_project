@@ -1,0 +1,78 @@
+/* ==========================================================================
+   Layout.css – root layout grid for the authenticated shell
+   ========================================================================== */
+
+/* CSS custom properties for sidebar widths – used by Sidebar.css too */
+:root {
+    --sidebar-w: 240px;
+    --sidebar-collapsed-w: 64px;
+    --navbar-h: 60px;
+}
+
+/* ── Outer flex container ────────────────────────────────────────────────── */
+.layout {
+    display: flex;
+    min-height: 100vh;
+    background: #0f0c29;
+    transition: none;
+    /* individual children handle their own transitions */
+}
+
+/* ── Right-hand column (navbar + content) ───────────────────────────────── */
+.layout__body {
+    flex: 1;
+    min-width: 0;
+    /* prevents flex children from overflowing */
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* ── Main scrollable area ───────────────────────────────────────────────── */
+.layout__content {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    /* Subtle inset shadow to separate from sidebar */
+    box-shadow: inset 2px 0 12px rgba(0, 0, 0, 0.15);
+    /* scroll-padding-top keeps sticky elements clear when an anchor jumps */
+    scroll-padding-top: 80px;
+}
+
+/* Thin, styled scrollbar */
+.layout__content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.layout__content::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.layout__content::-webkit-scrollbar-thumb {
+    background: rgba(167, 139, 250, 0.2);
+    border-radius: 3px;
+}
+
+.layout__content::-webkit-scrollbar-thumb:hover {
+    background: rgba(167, 139, 250, 0.4);
+}
+
+/* ── Responsive ─────────────────────────────────────────────────────────── */
+
+/* On mobile the sidebar is a fixed overlay, so body doesn't need margin */
+@media (max-width: 768px) {
+    .layout__body {
+        /* full width — sidebar is overlaid via fixed positioning */
+        width: 100%;
+    }
+}
+
+/* Reduced-motion: disable transitions globally */
+@media (prefers-reduced-motion: reduce) {
+
+    .layout,
+    .layout__body,
+    .layout__content {
+        transition: none !important;
+    }
+}

@@ -1,0 +1,400 @@
+import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
+import axios from '../config/axiosConfig';
+import './Dashboard.css';
+
+/**
+ * Dashboard Component
+ * Role-based dashboard that shows different content based on user role
+ */
+const Dashboard = () => {
+    const { user, logout } = useAuth();
+    const navigate = useNavigate();
+
+    const handleLogout = () => {
+        logout();
+        navigate('/login');
+    };
+
+    const getRoleDashboard = () => {
+        switch (user?.role) {
+            case 'ADMIN':
+                return <AdminDashboard />;
+            case 'CHEF':
+                return <ChefDashboard />;
+            case 'WAITER':
+                return <WaiterDashboard />;
+            default:
+                return <div>Unknown role</div>;
+        }
+    };
+
+    return (
+        <div className="dashboard-container">
+            <nav className="dashboard-nav">
+                <div className="nav-brand">
+                    <span className="brand-icon">🌊</span>
+                    <span>The Blue Wave Co.</span>
+                </div>
+                <div className="nav-user">
+                    <span className="user-info">
+                        <strong>{user?.username}</strong>
+                        <small className={`role-badge role-${user?.role?.toLowerCase()}`}>
+                            {user?.role}
+                        </small>
+                    </span>
+                    <button onClick={handleLogout} className="logout-button">
+                        Logout
+                    </button>
+                </div>
+            </nav>
+
+            <div className="dashboard-content">
+                {getRoleDashboard()}
+            </div>
+        </div>
+    );
+};
+
+/**
+ * Admin Dashboard
+ */
+const AdminDashboard = () => {
+    const navigate = useNavigate();
+    const [stats, setStats] = useState({
+        users: 0,
+        orders: 0,
+        revenue: 0,
+        menuItems: 0,
+        loading: true,
+        error: null
+    });
+
+    useEffect(() => {
+        console.log('🚀 Dashboard mounted! Fetching stats...');
+        fetchDashboardStats();
+    }, []);
+
+    const fetchDashboardStats = async () => {
+        try {
+            setStats(prev => ({ ...prev, loading: true, error: null }));
+            console.log('🔍 Fetching dashboard stats...');
+
+            // Fetch users count
+            let usersCount = 0;
+            try {
+                console.log('📡 Fetching users from /api/users...');
+                const usersRes = await axios.get('/users');
+                console.log('✅ Users response:', usersRes.data);
+                usersCount = Array.isArray(usersRes.data) ? usersRes.data.length : 0;
+                console.log('👥 Users count:', usersCount);
+            } catch (err) {
+                console.error('❌ Error fetching users:', err);
+                console.error('Error details:', err.response?.data);
+            }
+
+            // Fetch menu items count
+            let menuCount = 0;
+            try {
+                console.log('📡 Fetching menu items from /api/menu-items...');
+                const menuRes = await axios.get('/menu-items');
+                console.log('✅ Menu items response:', menuRes.data);
+                menuCount = Array.isArray(menuRes.data) 
+                    ? menuRes.data.filter(item => item.isAvailable).length 
+                    : 0;
+                console.log('🍔 Menu items count:', menuCount);
+            } catch (err) {
+                console.error('❌ Error fetching menu items:', err);
+                console.error('Error details:', err.response?.data);
+            }
+
+            // Fetch orders data
+            let todayOrders = 0;
+            let totalRevenue = 0;
+            try {
+                console.log('📡 Fetching orders from /api/orders...');
+                const ordersRes = await axios.get('/orders');
+                console.log('✅ Orders response:', ordersRes.data);
+                if (Array.isArray(ordersRes.data)) {
+                    // Calculate revenue from completed orders
+                    totalRevenue = ordersRes.data
+                        .filter(order => order.status === 'COMPLETED')
+                        .reduce((sum, order) => sum + (order.totalAmount || 0), 0);
+
+                    // Count today's orders
+                    const today = new Date().toISOString().split('T')[0];
+                    todayOrders = ordersRes.data.filter(order => 
+                        order.createdAt && order.createdAt.startsWith(today)
+                    ).length;
+                }
+                console.log('📦 Today orders:', todayOrders);
+                console.log('💰 Total revenue:', totalRevenue);
+            } catch (err) {
+                console.error('❌ Error fetching orders:', err);
+                console.error('Error details:', err.response?.data);
+            }
+
+            console.log('📊 Final stats:', { usersCount, menuCount, todayOrders, totalRevenue });
+
+            setStats({
+                users: usersCount,
+                orders: todayOrders,
+                revenue: totalRevenue,
+                menuItems: menuCount,
+                loading: false,
+                error: null
+            });
+        } catch (error) {
+            console.error('❌ Error fetching dashboard stats:', error);
+            setStats(prev => ({ 
+                ...prev, 
+                loading: false,
+                error: 'Failed to load dashboard data'
+            }));
+        }
+    };
+
+    return (
+        <div className="role-dashboard">
+            <div className="dashboard-header">
+                <h1>👑 Admin Dashboard</h1>
+                <p>Full system access and management</p>
+            </div>
+
+            {stats.error && (
+                <div style={{
+                    padding: '1rem',
+                    marginBottom: '1rem',
+                    backgroundColor: '#fee',
+                    border: '1px solid #fcc',
+                    borderRadius: '4px',
+                    color: '#c00'
+                }}>
+                    ⚠️ {stats.error}
+                    <button 
+                        onClick={fetchDashboardStats}
+                        style={{
+                            marginLeft: '1rem',
+                            padding: '0.5rem 1rem',
+                            cursor: 'pointer'
+                        }}
+                    >
+                        Retry
+                    </button>
+                </div>
+            )}
+
+            <div className="stats-grid">
+                <div className="stat-card stat-users">
+                    <div className="stat-icon">👥</div>
+                    <div className="stat-content">
+                        <h3>Users</h3>
+                        <p className="stat-number">
+                            {stats.loading ? '...' : stats.users}
+                        </p>
+                        <small>Total users</small>
+                    </div>
+                </div>
+
+                <div className="stat-card stat-orders">
+                    <div className="stat-icon">📦</div>
+                    <div className="stat-content">
+                        <h3>Orders</h3>
+                        <p className="stat-number">
+                            {stats.loading ? '...' : stats.orders}
+                        </p>
+                        <small>Today</small>
+                    </div>
+                </div>
+
+                <div className="stat-card stat-revenue">
+                    <div className="stat-icon">💰</div>
+                    <div className="stat-content">
+                        <h3>Revenue</h3>
+                        <p className="stat-number">
+                            {stats.loading ? '...' : `LKR ${stats.revenue.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}
+                        </p>
+                        <small>This month</small>
+                    </div>
+                </div>
+
+                <div className="stat-card stat-menu">
+                    <div className="stat-icon">🍔</div>
+                    <div className="stat-content">
+                        <h3>Menu Items</h3>
+                        <p className="stat-number">
+                            {stats.loading ? '...' : stats.menuItems}
+                        </p>
+                        <small>Active items</small>
+                    </div>
+                </div>
+            </div>
+
+            <div className="actions-grid">
+                <h2>Admin Actions</h2>
+                <div className="action-cards">
+                    <div className="action-card">
+                        <h3>👥 User Management</h3>
+                        <p>Create, edit, and manage user accounts</p>
+                        <button className="action-button" onClick={() => navigate('/users')}>Manage Users</button>
+                    </div>
+                    <div className="action-card">
+                        <h3>🍽️ Menu Management</h3>
+                        <p>Add, update, and remove menu items</p>
+                        <button className="action-button" onClick={() => navigate('/menu')}>Manage Menu</button>
+                    </div>
+                    <div className="action-card">
+                        <h3>📊 Reports</h3>
+                        <p>View analytics and generate reports</p>
+                        <button className="action-button" onClick={() => navigate('/orders/analytics')}>View Reports</button>
+                    </div>
+                    <div className="action-card">
+                        <h3>📦 Inventory</h3>
+                        <p>Manage restaurant inventory</p>
+                        <button className="action-button" onClick={() => navigate('/inventory')}>Manage Inventory</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
+};
+
+/**
+ * Chef Dashboard
+ */
+const ChefDashboard = () => {
+    const navigate = useNavigate();
+
+    return (
+        <div className="role-dashboard">
+            <div className="dashboard-header">
+                <h1>👨‍🍳 Chef Dashboard</h1>
+                <p>Kitchen operations and menu management</p>
+            </div>
+
+            <div className="stats-grid">
+                <div className="stat-card stat-orders">
+                    <div className="stat-icon">🍳</div>
+                    <div className="stat-content">
+                        <h3>Active Orders</h3>
+                        <p className="stat-number">12</p>
+                        <small>Currently cooking</small>
+                    </div>
+                </div>
+
+                <div className="stat-card stat-pending">
+                    <div className="stat-icon">⏰</div>
+                    <div className="stat-content">
+                        <h3>Pending</h3>
+                        <p className="stat-number">5</p>
+                        <small>Waiting to cook</small>
+                    </div>
+                </div>
+
+                <div className="stat-card stat-inventory">
+                    <div className="stat-icon">📦</div>
+                    <div className="stat-content">
+                        <h3>Low Stock</h3>
+                        <p className="stat-number">8</p>
+                        <small>Items to reorder</small>
+                    </div>
+                </div>
+            </div>
+
+            <div className="actions-grid">
+                <h2>Chef Actions</h2>
+                <div className="action-cards">
+                    <div className="action-card">
+                        <h3>📋 View Orders</h3>
+                        <p>See all active kitchen orders</p>
+                        <button className="action-button" onClick={() => navigate('/orders/active')}>View Orders</button>
+                    </div>
+                    <div className="action-card">
+                        <h3>🍽️ Update Menu</h3>
+                        <p>Modify menu items and prices</p>
+                        <button className="action-button" onClick={() => navigate('/menu')}>Update Menu</button>
+                    </div>
+                    <div className="action-card">
+                        <h3>📦 Check Inventory</h3>
+                        <p>View and update stock levels</p>
+                        <button className="action-button" onClick={() => navigate('/inventory')}>View Inventory</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
+};
+
+/**
+ * Waiter Dashboard
+ */
+const WaiterDashboard = () => {
+    const navigate = useNavigate();
+
+    return (
+        <div className="role-dashboard">
+            <div className="dashboard-header">
+                <h1>🧑‍💼 Waiter Dashboard</h1>
+                <p>Customer service and order management</p>
+            </div>
+
+            <div className="stats-grid">
+                <div className="stat-card stat-tables">
+                    <div className="stat-icon">🪑</div>
+                    <div className="stat-content">
+                        <h3>Active Tables</h3>
+                        <p className="stat-number">18</p>
+                        <small>Currently serving</small>
+                    </div>
+                </div>
+
+                <div className="stat-card stat-orders">
+                    <div className="stat-icon">📝</div>
+                    <div className="stat-content">
+                        <h3>My Orders</h3>
+                        <p className="stat-number">23</p>
+                        <small>Today's orders</small>
+                    </div>
+                </div>
+
+                <div className="stat-card stat-reservations">
+                    <div className="stat-icon">📅</div>
+                    <div className="stat-content">
+                        <h3>Reservations</h3>
+                        <p className="stat-number">15</p>
+                        <small>Today</small>
+                    </div>
+                </div>
+            </div>
+
+            <div className="actions-grid">
+                <h2>Waiter Actions</h2>
+                <div className="action-cards">
+                    <div className="action-card">
+                        <h3>➕ New Order</h3>
+                        <p>Create a new customer order</p>
+                        <button className="action-button" onClick={() => navigate('/orders/create')}>Create Order</button>
+                    </div>
+                    <div className="action-card">
+                        <h3>📋 View Orders</h3>
+                        <p>See all active orders</p>
+                        <button className="action-button" onClick={() => navigate('/orders/active')}>View Orders</button>
+                    </div>
+                    <div className="action-card">
+                        <h3>📅 Reservations</h3>
+                        <p>Manage table reservations</p>
+                        <button className="action-button" onClick={() => navigate('/reservations/list')}>Manage Reservations</button>
+                    </div>
+                    <div className="action-card">
+                        <h3>🍽️ View Menu</h3>
+                        <p>Browse restaurant menu</p>
+                        <button className="action-button" onClick={() => navigate('/menu')}>View Menu</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
+};
+
+export default Dashboard;

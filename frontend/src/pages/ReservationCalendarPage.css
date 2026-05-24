@@ -1,0 +1,438 @@
+/* ── Root ─────────────────────────────────────────────────────────────────── */
+.rcp-root {
+    min-height: 100vh;
+    background: #0b0f1a;
+    color: #e2e8f0;
+    padding: 28px;
+    font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* ── Header ──────────────────────────────────────────────────────────────── */
+.rcp-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+}
+
+.rcp-header-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.rcp-header-icon {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.rcp-title {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #f1f5f9;
+}
+
+.rcp-subtitle {
+    margin: 2px 0 0;
+    font-size: 0.82rem;
+    color: #64748b;
+}
+
+.rcp-new-btn {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    border: none;
+    border-radius: 12px;
+    padding: 11px 22px;
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.15s;
+    box-shadow: 0 4px 20px rgba(99, 102, 241, 0.35);
+}
+
+.rcp-new-btn:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+/* ── Body layout ─────────────────────────────────────────────────────────── */
+.rcp-body {
+    display: grid;
+    grid-template-columns: 400px 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+/* ── Loading bar ─────────────────────────────────────────────────────────── */
+.rcp-loading-bar {
+    height: 3px;
+    background: linear-gradient(90deg, #6366f1, #8b5cf6, #6366f1);
+    background-size: 200%;
+    animation: shimmer 1.5s infinite;
+    border-radius: 2px;
+    margin-bottom: 8px;
+}
+
+@keyframes shimmer {
+    from {
+        background-position: 0%;
+    }
+
+    to {
+        background-position: 200%;
+    }
+}
+
+/* ── Calendar wrapper ─────────────────────────────────────────────────────── */
+.rcp-calendar-wrap {
+    background: #1a1f2e;
+    border: 1px solid #2d3652;
+    border-radius: 20px;
+    padding: 20px;
+    position: sticky;
+    top: 20px;
+}
+
+/* react-calendar overrides */
+.rcp-calendar {
+    width: 100% !important;
+    background: transparent !important;
+    border: none !important;
+    font-family: inherit !important;
+    color: #e2e8f0 !important;
+}
+
+.rcp-calendar .react-calendar__navigation {
+    margin-bottom: 12px;
+}
+
+.rcp-calendar .react-calendar__navigation button {
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    font-size: 1rem;
+    border-radius: 8px;
+    padding: 6px 10px;
+    transition: background 0.2s, color 0.2s;
+    cursor: pointer;
+}
+
+.rcp-calendar .react-calendar__navigation button:hover {
+    background: rgba(99, 102, 241, 0.15);
+    color: #a5b4fc;
+}
+
+.rcp-calendar .react-calendar__navigation__label {
+    font-weight: 700 !important;
+    font-size: 1rem !important;
+    color: #f1f5f9 !important;
+}
+
+.rcp-calendar .react-calendar__month-view__weekdays {
+    text-align: center;
+}
+
+.rcp-calendar .react-calendar__month-view__weekdays__weekday {
+    padding: 8px 0;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.rcp-calendar .react-calendar__month-view__weekdays__weekday abbr {
+    text-decoration: none;
+}
+
+.rcp-calendar .react-calendar__tile {
+    background: transparent;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 4px 6px;
+    color: #94a3b8;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: background 0.2s;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    position: relative;
+}
+
+.rcp-calendar .react-calendar__tile:hover {
+    background: rgba(99, 102, 241, 0.12);
+    color: #e2e8f0;
+}
+
+.rcp-calendar .react-calendar__tile--active,
+.rcp-calendar .react-calendar__tile--active:hover {
+    background: rgba(99, 102, 241, 0.3) !important;
+    color: #e0e7ff !important;
+    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.6);
+}
+
+.rcp-calendar .react-calendar__tile--now {
+    background: rgba(16, 185, 129, 0.1);
+    color: #6ee7b7;
+}
+
+.rcp-calendar .cal-tile-has-res {
+    font-weight: 700;
+}
+
+.rcp-calendar .react-calendar__month-view__days__day--neighboringMonth {
+    color: #374151 !important;
+}
+
+/* ── Tile dots ─────────────────────────────────────────────────────────── */
+.cal-tile-dots {
+    display: flex;
+    gap: 3px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.cal-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #6366f1;
+    display: inline-block;
+}
+
+.cal-dot-extra {
+    font-size: 0.6rem;
+    color: #6366f1;
+    line-height: 1;
+}
+
+/* ── Legend ─────────────────────────────────────────────────────────────── */
+.rcp-legend {
+    display: flex;
+    gap: 16px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid #1e2a42;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    color: #64748b;
+}
+
+.legend-hl {
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+    background: rgba(99, 102, 241, 0.3);
+    border: 1px solid rgba(99, 102, 241, 0.5);
+    display: inline-block;
+}
+
+/* ── Panel ───────────────────────────────────────────────────────────────── */
+.rcp-panel {
+    background: #1a1f2e;
+    border: 1px solid #2d3652;
+    border-radius: 20px;
+    padding: 24px;
+    min-height: 500px;
+}
+
+.rcp-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #1e2a42;
+}
+
+.rcp-panel-date {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #f1f5f9;
+}
+
+.rcp-panel-count {
+    background: rgba(99, 102, 241, 0.15);
+    color: #a5b4fc;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+/* ── Day loading ─────────────────────────────────────────────────────────── */
+.rcp-day-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 200px;
+    color: #475569;
+    gap: 12px;
+}
+
+.rcp-spinner {
+    width: 36px;
+    height: 36px;
+    border: 3px solid rgba(99, 102, 241, 0.2);
+    border-top-color: #6366f1;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ── Empty ───────────────────────────────────────────────────────────────── */
+.rcp-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 200px;
+    gap: 10px;
+    color: #475569;
+}
+
+.rcp-empty-icon {
+    font-size: 2.5rem;
+    opacity: 0.5;
+}
+
+.rcp-empty p {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+.rcp-empty-btn {
+    margin-top: 6px;
+    background: rgba(99, 102, 241, 0.1);
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    border-radius: 10px;
+    padding: 8px 18px;
+    color: #a5b4fc;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.rcp-empty-btn:hover {
+    background: rgba(99, 102, 241, 0.2);
+}
+
+/* ── Cards ───────────────────────────────────────────────────────────────── */
+.rcp-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.r-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #0f1420;
+    border: 1px solid #1e2a42;
+    border-radius: 12px;
+    padding: 14px 16px;
+    transition: border-color 0.2s, transform 0.15s;
+}
+
+.r-card:hover {
+    border-color: #2d3652;
+    transform: translateY(-1px);
+}
+
+.r-card-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 52px;
+}
+
+.r-card-time {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #a5b4fc;
+}
+
+.r-card-table {
+    font-size: 0.72rem;
+    color: #475569;
+    margin-top: 2px;
+}
+
+.r-card-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.r-card-name-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.r-card-name {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #f1f5f9;
+}
+
+.r-occasion-badge {
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 20px;
+    border: 1px solid;
+    white-space: nowrap;
+}
+
+.r-card-meta {
+    display: flex;
+    gap: 14px;
+    margin-top: 4px;
+    font-size: 0.78rem;
+    color: #64748b;
+}
+
+.r-card-status {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+    .rcp-body {
+        grid-template-columns: 1fr;
+    }
+
+    .rcp-calendar-wrap {
+        position: static;
+    }
+}

@@ -1,0 +1,342 @@
+/* ==========================================================================
+   Sidebar.css – scoped styles for Sidebar.jsx
+   Design system: dark purple palette matching App.css
+   ========================================================================== */
+
+/* ── Shell ─────────────────────────────────────────────────────────────── */
+.sidebar {
+    width: var(--sidebar-w, 240px);
+    min-height: 100vh;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(180deg, #1a1535 0%, #0f0c29 100%);
+    border-right: 1px solid rgba(255, 255, 255, 0.07);
+    overflow: hidden;
+    transition: width 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 200;
+}
+
+.sidebar--collapsed {
+    width: var(--sidebar-collapsed-w, 64px);
+}
+
+/* Mobile: hidden off-screen by default */
+@media (max-width: 768px) {
+    .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        transform: translateX(-100%);
+        transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+        width: 240px !important;
+        /* always full width on mobile */
+    }
+
+    .sidebar--mobile-open {
+        transform: translateX(0);
+        box-shadow: 4px 0 40px rgba(0, 0, 0, 0.6);
+    }
+}
+
+/* ── Backdrop (mobile only) ─────────────────────────────────────────────── */
+.sidebar-backdrop {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .sidebar-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.55);
+        backdrop-filter: blur(2px);
+        z-index: 199;
+        animation: fadeIn 0.2s ease;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* ── Header / Brand ─────────────────────────────────────────────────────── */
+.sidebar__header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    background: rgba(167, 139, 250, 0.06);
+    flex-shrink: 0;
+}
+
+.sidebar__logo {
+    font-size: 1.8rem;
+    flex-shrink: 0;
+    filter: drop-shadow(0 0 10px rgba(167, 139, 250, 0.55));
+    line-height: 1;
+}
+
+.sidebar__brand {
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.sidebar__brand-name {
+    display: block;
+    font-weight: 800;
+    font-size: 0.93rem;
+    color: #e2e8f0;
+    letter-spacing: -0.01em;
+}
+
+.sidebar__brand-tagline {
+    display: block;
+    font-size: 0.68rem;
+    color: #4b5563;
+    margin-top: 1px;
+    letter-spacing: 0.03em;
+}
+
+/* ── Navigation ─────────────────────────────────────────────────────────── */
+.sidebar__nav {
+    flex: 1;
+    padding: 12px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(167, 139, 250, 0.25) transparent;
+}
+
+.sidebar__nav::-webkit-scrollbar {
+    width: 3px;
+}
+
+.sidebar__nav::-webkit-scrollbar-thumb {
+    background: rgba(167, 139, 250, 0.25);
+    border-radius: 2px;
+}
+
+/* Section */
+.sidebar__section {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    margin-bottom: 4px;
+}
+
+.sidebar__section-label {
+    padding: 12px 12px 3px;
+    font-size: 0.62rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #374151;
+    white-space: nowrap;
+    overflow: hidden;
+    user-select: none;
+}
+
+.sidebar__section-line {
+    display: block;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.06);
+    margin: 10px 6px 6px;
+}
+
+/* Nav item */
+.sidebar__item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #6b7280;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: background 0.18s ease, color 0.18s ease;
+    white-space: nowrap;
+    overflow: hidden;
+    outline: none;
+}
+
+.sidebar__item:hover {
+    background: rgba(167, 139, 250, 0.1);
+    color: #c4b5fd;
+}
+
+.sidebar__item:focus-visible {
+    outline: 2px solid rgba(167, 139, 250, 0.6);
+    outline-offset: 1px;
+}
+
+/* Active state */
+.sidebar__item--active {
+    background: linear-gradient(135deg,
+            rgba(167, 139, 250, 0.18),
+            rgba(124, 58, 237, 0.12));
+    color: #c4b5fd;
+    border: 1px solid rgba(167, 139, 250, 0.22);
+}
+
+/* Left accent bar (shown only when active) */
+.sidebar__item-bar {
+    display: none;
+    position: absolute;
+    left: 0;
+    top: 18%;
+    bottom: 18%;
+    width: 3px;
+    background: linear-gradient(180deg, #a78bfa, #7c3aed);
+    border-radius: 0 3px 3px 0;
+}
+
+.sidebar__item--active .sidebar__item-bar {
+    display: block;
+}
+
+.sidebar__item-icon {
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    line-height: 1;
+    /* slight glow on active */
+    transition: filter 0.18s;
+}
+
+.sidebar__item--active .sidebar__item-icon {
+    filter: drop-shadow(0 0 6px rgba(167, 139, 250, 0.6));
+}
+
+.sidebar__item-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: opacity 0.2s;
+}
+
+/* ── Footer ─────────────────────────────────────────────────────────────── */
+.sidebar__footer {
+    flex-shrink: 0;
+    padding: 10px 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* User card */
+.sidebar__user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.sidebar__avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #a78bfa, #7c3aed);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.88rem;
+    color: #fff;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(124, 58, 237, 0.4);
+    cursor: default;
+    user-select: none;
+}
+
+.sidebar__avatar--centered {
+    margin: 0 auto;
+}
+
+.sidebar__user-info {
+    overflow: hidden;
+}
+
+.sidebar__user-name {
+    display: block;
+    font-size: 0.83rem;
+    font-weight: 600;
+    color: #e2e8f0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Role badge */
+.sidebar__role {
+    display: inline-block;
+    font-size: 0.62rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    padding: 1px 6px;
+    border-radius: 20px;
+    margin-top: 2px;
+}
+
+.sidebar__role--admin {
+    background: rgba(167, 139, 250, 0.18);
+    color: #a78bfa;
+}
+
+.sidebar__role--chef {
+    background: rgba(251, 191, 36, 0.15);
+    color: #fbbf24;
+}
+
+.sidebar__role--waiter {
+    background: rgba(52, 211, 153, 0.15);
+    color: #34d399;
+}
+
+/* Logout button */
+.sidebar__logout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 9px 12px;
+    background: rgba(239, 68, 68, 0.07);
+    border: 1px solid rgba(239, 68, 68, 0.15);
+    border-radius: 10px;
+    color: #f87171;
+    font-size: 0.83rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.18s, border-color 0.18s;
+}
+
+.sidebar__logout:hover {
+    background: rgba(239, 68, 68, 0.16);
+    border-color: rgba(239, 68, 68, 0.32);
+}
+
+.sidebar__logout:focus-visible {
+    outline: 2px solid rgba(239, 68, 68, 0.5);
+    outline-offset: 1px;
+}
